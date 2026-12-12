@@ -48,8 +48,12 @@ jobs:
 
       - name: Build Cactus native library
         run: |
-          git clone --depth 1 https://github.com/cactus-compute/cactus.git /tmp/cactus
+          # The engine (python/ CLI + android/cactus_jni.cpp) now lives in cactus-compute/engine;
+          # cactus-compute/cactus is a different project. Pin to the commit used by the last green build.
+          CACTUS_ENGINE_REF=5898e7e320abf2ce92e112e2c56950ec5c24eb84
+          git clone https://github.com/cactus-compute/engine.git /tmp/cactus
           cd /tmp/cactus
+          git checkout "$CACTUS_ENGINE_REF"
           pip install -r python/requirements.txt
           pip install -e python/
           export ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.0.12077973
