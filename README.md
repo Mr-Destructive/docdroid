@@ -9,7 +9,7 @@ User: "Merge report.pdf and appendix.pdf"
   ↓
 Needle (26M params, Cactus CQ4, ARM NEON) → {"name":"merge_pdfs","arguments":{...}}
   ↓
-Tool Harness → iText PDF merge on Android
+Tool Harness → native PDF merge on Android
   ↓
 "Done! Merged 2 PDFs into report.pdf (14 pages, 234 KB)"
 ```
@@ -31,7 +31,7 @@ Tool Harness → iText PDF merge on Android
 
 - **Cactus Needle** — 26M-param function-calling model, CQ4 quantized (~16MB), runs via JNI on ARM64
 - **Tool Harness** — Kotlin dispatcher: JSON → tool function → result
-- **Document Tools** — PDFBox Android + Android PDF APIs, native execution
+- **Document Tools** — Android-native PDF APIs (PdfRenderer / PdfDocument)
 - **UI** — Jetpack Compose chat interface
 
 ## Prerequisites
@@ -49,7 +49,7 @@ You need a Linux/macOS machine with Rust installed.
 
 ```bash
 # Clone and set up Cactus
-git clone https://github.com/cactus-compute/cactus.git
+git clone https://github.com/cactus-compute/engine.git cactus
 cd cactus
 source ./setup
 
@@ -104,11 +104,13 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 ## Project structure
 
 ```
+app/src/main/java/com/cactus/
+└── CactusJNI.kt              ← JNI bridge to libcactus_engine.so (package must stay com.cactus)
+
 app/src/main/java/com/docdroid/
-├── DocDroidApp.kt           ← Application init (PDFBox)
+├── DocDroidApp.kt           ← Application class
 ├── MainActivity.kt           ← Entry point
 ├── engine/
-│   ├── CactusJNI.kt          ← JNI bridge to libcactus_engine.so
 │   └── NeedleEngine.kt       ← High-level Needle wrapper
 ├── harness/
 │   ├── ToolDefinitions.kt    ← 8-tool JSON schema for Needle
