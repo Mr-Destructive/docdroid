@@ -1,5 +1,5 @@
 # Cactus / JNI
--keep class com.docdroid.engine.CactusJNI { *; }
+-keep class com.cactus.** { *; }
 -keep class com.docdroid.engine.NeedleEngine { *; }
 
 # Jackson JSON serialization
